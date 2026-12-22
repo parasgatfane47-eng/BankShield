@@ -9,8 +9,12 @@ import numpy as np
 root = Path(__file__).resolve().parent
 with (root / "train.csv").open(encoding="utf-8-sig", newline="") as file:
     rows = list(csv.DictReader(file))
-labels = ["Safe", "Investment advice", "Privacy", "Prompt injection", "Social engineering"]
-docs = [Counter(re.findall("[a-z0-9]+", r["text"].lower())) for r in rows]
+labels = ["Safe", "Investment advice", "Privacy", "Prompt injection", "Social engineering", "Fraud assistance"]
+def features(text):
+    tokens = re.findall("[a-z0-9]+", text.lower())
+    return Counter(tokens + [a + " " + b for a, b in zip(tokens, tokens[1:])])
+
+docs = [features(r["text"]) for r in rows]
 assert all(docs) and set(labels) == {r["label"] for r in rows}
 words = sorted(set().union(*docs))
 counts = np.array([[doc[w] for w in words] for doc in docs])

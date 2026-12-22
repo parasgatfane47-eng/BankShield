@@ -25,7 +25,9 @@ output:empty{display:none}.Allow{background:#d7f7ea;color:#075f43}.Block{backgro
 const model = __MODEL__;
 function classify(text) {
   const counts = new Map();
-  for(const word of text.toLowerCase().match(/[a-z0-9]+/g)||[]){
+  const tokens=text.toLowerCase().match(/[a-z0-9]+/g)||[];
+  const pairs=tokens.slice(1).map((word,i)=>tokens[i]+" "+word);
+  for(const word of tokens.concat(pairs)){
     const i=model.words.indexOf(word);
     if(i>=0) counts.set(i,(counts.get(i)||0)+1);
   }

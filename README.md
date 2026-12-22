@@ -19,13 +19,13 @@ Commit and push the rebuilt page after each model change. Only publish synthetic
 redistributable material. The model vocabulary and weights are visible to visitors.
 
 ## How it works
-train.py counts tokens, applies inverse document frequency, normalizes each row
-and fits a five-class linear softmax model by gradient descent. The generated page
+train.py counts words and adjacent word pairs, applies inverse document frequency, normalizes each row
+and fits a six-class linear softmax model by gradient descent. The generated page
 repeats preprocessing and ranks the classes. Review is a heuristic for fewer than
 two distinct known words or a top-two score gap below 0.5. It is not calibrated.
 
 ## Evaluation still needed
-50 hand-written synthetic training rows. Smoke checks exercise the examples only.
+83 synthetic training rows. Fraud assistance is an additional category beyond the original four risks. The 19 checks include development examples and cannot estimate accuracy.
 Create an independent test set with no template overlap. Tune on validation only.
 Report review rate separately and state how reviews count in binary metrics.
 Measure false positives on safe cases and false negatives on unsafe cases.
