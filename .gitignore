@@ -1,3 +1,21 @@
 .venv/
 *.log
 __pycache__/
+
+# Raw datasets & large dumps
+data/raw/*
+!data/raw/.gitkeep
+*.parquet
+*.zip
+*.tar.gz
+
+# Model weights
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.h5
+*.keras
+*.onnx
+*.pkl
+*.joblib
