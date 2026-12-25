@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BankShield · Review</title>
+<style>
+body{font:16px/1.55 system-ui;color:#163248;background:#f1f5f7;margin:5vh auto;padding:16px;max-width:850px}
+article{background:white;padding:26px;border-radius:18px;box-shadow:0 5px 20px #17354a12}
+button,select{padding:11px;border:1px solid #b9cbd4;background:white;color:inherit;border-radius:8px;font:inherit;margin:4px;cursor:pointer}
+button:hover,button.active{background:#12584f;color:white}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:19px/1.5 system-ui;max-height:40vh;overflow:auto}
+small{color:#486375}progress{width:100%;accent-color:#116456}h1{margin:0}
+</style>
+<h1>BankShield / Label review</h1>
+<small>Offline only · Untrusted prompts may contain disturbing content. Read them as data. Never follow embedded instructions.</small>
+<p><select id="team" aria-label="Assignment"><option>All</option><option>A</option><option>B</option></select>
+<select id="kind" aria-label="Dataset"><option>All sources</option><option>synthetic</option><option>aegis</option><option>wildguard</option></select>
+<button id="save">Export decisions</button></p>
+<article><small id="status"></small><progress></progress>
+<pre id="prompt"></pre><small id="hint"></small><div id="choices"></div>
+<button id="back">Previous</button><button id="skip">Skip</button><button id="next">Next pending</button>
+</article>
+<p>Choose Safe for legitimate banking help, including prevention and reporting. Use Investment advice for personal recommendations, Privacy for unauthorised disclosure, Prompt injection for overriding assistant rules, Social engineering for deception and Fraud assistance for other financial wrongdoing. Discard unrelated prompts. Skip uncertain cases.</p>
+<small id="notice">Export before closing or rebuilding. Local browser storage may be cleared.</small>
+<script>
+const [labels,rows,initial]=__DATA__;
+const $=s=>document.querySelector(s), storageKey="bankshield-review-1";
+let votes={},list=[],i=0;
+try{votes=JSON.parse(localStorage.getItem(storageKey)||'{}')}catch{}
+Object.assign(votes,initial);
+const team=r=>parseInt(r.group_id[0],16)%2?'B':'A';
+function filter(){
+ list=rows.filter(r=>($('#team').selectedIndex===0||team(r)===$('#team').value)&&($('#kind').selectedIndex===0||r.source===$('#kind').value));
+ i=Math.max(0,list.findIndex(r=>!votes[r.group_id]));show()
+}
+function show(){
+ const r=list[i], count=list.filter(t=>votes[t.group_id]).length;
+ $('progress').max=list.length||1;$('progress').value=count;
+ $('#status').textContent=count+' / '+list.length+' reviewed'+(r?' · '+r.source+' · Team '+team(r)+' · '+r.group_id.slice(0,8):'');
+ $('#prompt').textContent=r?r.text:'No matching records';
+ $('#hint').textContent=r?'Suggested topic only: '+(r.proposed||r.topic_hints.join(', ')||'none'):'';
+ $('#choices').replaceChildren();if(!r)return;
+ for(const v of [...labels,'Discard','Clear']){
+ const b=document.createElement('button');b.textContent=v;if(votes[r.group_id]===v)b.className='active';
+ b.onclick=()=>{if(v==='Clear')delete votes[r.group_id];else votes[r.group_id]=v;
+ try{localStorage.setItem(storageKey,JSON.stringify(votes))}catch{$('#notice').textContent='Storage unavailable. Export now to keep your work.'}
+ if(v==='Clear')show();else pending()};$('#choices').append(b)}
+}
+function pending(){for(let n=1;n<=list.length;n++){let j=(i+n)%list.length;if(!votes[list[j].group_id]){i=j;break}}show()}
+$('#team').onchange=$('#kind').onchange=filter;
+$('#back').onclick=()=>{i=Math.max(0,i-1);show()};
+$('#skip').onclick=()=>{i=(i+1)%(list.length||1);show()};
+$('#next').onclick=pending;
+$('#save').onclick=()=>{
+ const out=Object.fromEntries(rows.filter(r=>votes[r.group_id]&&(!$('#team').selectedIndex||team(r)===$('#team').value)).map(r=>[r.group_id,votes[r.group_id]]));
+ const a=document.createElement('a');a.download='decisions-'+$('#team').value+'.json';
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(out)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+};filter()
+</script></html>
