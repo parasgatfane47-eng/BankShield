@@ -19,3 +19,6 @@ data/raw/*
 *.onnx
 *.pkl
 *.joblib
+
+# Local prompt data, including gated datasets
+data/processed/bankshield/

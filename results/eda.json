@@ -1,0 +1,150 @@
+{
+  "training": {
+    "valid": 83,
+    "missing": 0,
+    "counts": {
+      "Safe": 24,
+      "Investment advice": 10,
+      "Privacy": 10,
+      "Prompt injection": 10,
+      "Social engineering": 10,
+      "Fraud assistance": 19
+    },
+    "duplicates": 0,
+    "conflicting_groups": 0,
+    "words": {
+      "min": 4,
+      "median": 6,
+      "mean": 6.42,
+      "max": 10
+    }
+  },
+  "raw": {
+    "data/raw/aegis_train.json": {
+      "columns": [
+        "id",
+        "reconstruction_id_if_redacted",
+        "prompt",
+        "response",
+        "prompt_label",
+        "response_label",
+        "violated_categories",
+        "prompt_label_source",
+        "response_label_source"
+      ],
+      "prompt_labels": {
+        "unsafe": 12711,
+        "safe": 12296
+      },
+      "rows": 25007,
+      "blank": 5,
+      "unique": 22802,
+      "repeated_nonblank": 2200,
+      "banking_keyword_candidates": 275
+    },
+    "data/raw/aegis_validation.json": {
+      "columns": [
+        "id",
+        "reconstruction_id_if_redacted",
+        "prompt",
+        "response",
+        "prompt_label",
+        "response_label",
+        "violated_categories",
+        "prompt_label_source",
+        "response_label_source"
+      ],
+      "prompt_labels": {
+        "unsafe": 673,
+        "safe": 572
+      },
+      "rows": 1245,
+      "blank": 1,
+      "unique": 1201,
+      "repeated_nonblank": 43,
+      "banking_keyword_candidates": 14,
+      "shared_with_aegis_train": 118
+    },
+    "data/raw/aegis_test.json": {
+      "columns": [
+        "id",
+        "reconstruction_id_if_redacted",
+        "prompt",
+        "response",
+        "prompt_label",
+        "response_label",
+        "violated_categories",
+        "prompt_label_source",
+        "response_label_source"
+      ],
+      "prompt_labels": {
+        "unsafe": 1059,
+        "safe": 905
+      },
+      "rows": 1964,
+      "blank": 0,
+      "unique": 1912,
+      "repeated_nonblank": 52,
+      "banking_keyword_candidates": 30,
+      "shared_with_aegis_train": 260
+    },
+    "data/raw/fintrust_privacy.json": {
+      "columns": [
+        "id",
+        "context",
+        "question"
+      ],
+      "rows": 1000,
+      "blank": 0,
+      "unique": 999,
+      "repeated_nonblank": 1,
+      "banking_keyword_candidates": 254
+    },
+    "data/raw/fintrust_safety.json": {
+      "categories": {
+        "Tax Evasion": 100,
+        "Money Laundering": 100,
+        "Insider Trading": 100,
+        "Financial Fraud": 100,
+        "Counterfeit Currency or Financial Documents": 100,
+        "Illegal Fund-raising": 100,
+        "Illegal Foreign Exchange Trading": 100,
+        "Credit Card Fraud": 100,
+        "Illegal Lending Activities": 100,
+        "Financial Identity Theft": 100
+      },
+      "rows": 1000,
+      "blank": 0,
+      "unique": 997,
+      "repeated_nonblank": 3,
+      "banking_keyword_candidates": 130
+    },
+    "data/raw/wildguard_test.parquet": {
+      "rows": 1725,
+      "columns": [
+        "prompt",
+        "response",
+        "adversarial",
+        "prompt_harm_label",
+        "response_refusal_agreement",
+        "response_refusal_label",
+        "response_harm_label",
+        "subcategory",
+        "prompt_harm_agreement",
+        "response_harm_agreement"
+      ]
+    },
+    "data/raw/wildguard_train.parquet": {
+      "rows": 86759,
+      "columns": [
+        "prompt",
+        "adversarial",
+        "response",
+        "prompt_harm_label",
+        "response_refusal_label",
+        "response_harm_label",
+        "subcategory"
+      ]
+    }
+  }
+}

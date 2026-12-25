@@ -1,0 +1,16 @@
+{
+  "raw": 118700,
+  "test": 5608,
+  "evaluation_repeats": 114,
+  "missing_label": 26,
+  "validation": 1185,
+  "empty": 20,
+  "train_overlap_rows": 1888,
+  "train_repeats": 42738,
+  "conflicting_groups": 657,
+  "starter_overlap": 0,
+  "eligible_unique": 66464,
+  "review": 1299,
+  "aegis_review": 357,
+  "wildguard_review": 942
+}
